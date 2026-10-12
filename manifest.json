@@ -5,6 +5,9 @@
   "description": "极简 SOCKS5 代理开关：点图标一键在直连/代理间切换。",
   "permissions": ["proxy", "storage"],
   "minimum_chrome_version": "108",
+  "action": {
+    "default_title": "Proxy Toggle：点一下切换代理"
+  },
   "background": {
     "service_worker": "background.js"
   }

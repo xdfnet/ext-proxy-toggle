@@ -1,12 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Proxy Toggle",
-  "version": "0.1.0",
-  "description": "极简 SOCKS5 代理开关：点图标一键在直连/代理间切换，右键图标→选项配置代理地址。",
+  "version": "0.2.0",
+  "description": "极简 SOCKS5 代理开关：点图标一键在直连/代理间切换。",
   "permissions": ["proxy", "storage"],
   "minimum_chrome_version": "108",
   "background": {
     "service_worker": "background.js"
-  },
-  "options_page": "options.html"
+  }
 }

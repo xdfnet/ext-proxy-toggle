@@ -1,25 +1,22 @@
-// 默认兜底：fnos 上常驻的东方互联 SOCKS5（可在选项页改）
-const DEFAULTS = { host: '192.168.100.6', port: 10808, enabled: false };
+// 代理地址写死在这里，要换直接改
+const PROXY = { scheme: 'socks5', host: '192.168.100.6', port: 10808 };
 
-async function getCfg() {
-  return { ...DEFAULTS, ...(await chrome.storage.sync.get(['host', 'port', 'enabled'])) };
+async function isEnabled() {
+  return Boolean((await chrome.storage.local.get('enabled')).enabled);
 }
 
-// 启动/浏览器更新后按存档状态恢复代理（service worker 唤醒也走这里）
+// 启动/worker 唤醒后按存档状态恢复
 async function apply() {
-  const c = await getCfg();
-  if (c.enabled && c.host && c.port) {
+  const enabled = await isEnabled();
+  if (enabled) {
     await chrome.proxy.settings.set({
-      value: {
-        mode: 'fixed_servers',
-        rules: { singleProxy: { scheme: 'socks5', host: c.host, port: Number(c.port) } }
-      },
+      value: { mode: 'fixed_servers', rules: { singleProxy: PROXY } },
       scope: 'regular'
     });
   } else {
     await chrome.proxy.settings.clear({ scope: 'regular' });
   }
-  await paint(c.enabled);
+  await paint(enabled);
 }
 
 async function paint(enabled) {
@@ -32,15 +29,9 @@ async function paint(enabled) {
 
 // 点图标：翻转开关
 chrome.action.onClicked.addListener(async () => {
-  const c = await getCfg();
-  await chrome.storage.sync.set({ enabled: !c.enabled });
+  await chrome.storage.local.set({ enabled: !(await isEnabled()) });
   await apply();
 });
 
 chrome.runtime.onStartup.addListener(apply);
 chrome.runtime.onInstalled.addListener(apply);
-
-// 选项页改了地址：代理开着就立即换新配置
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'sync' && (changes.host || changes.port)) apply();
-});

@@ -2,7 +2,7 @@
 
 极简 Chrome SOCKS5 代理开关：点工具栏图标，在**直连 ↔ 代理**间一键切换。
 
-无构建、无依赖、无第三方库，共 4 个文件。
+无构建、无依赖、无配置页，共 2 个代码文件。代理地址写死，要换直接改 `background.js` 顶部的 `PROXY`。
 
 ## 安装
 
@@ -12,20 +12,16 @@
 
 ## 使用
 
-- **点图标**：开启/关闭代理。开启时图标上显示绿色 `ON` 徽标
-- **改代理地址**：右键图标 → 「选项」，填主机和端口，失焦自动保存
-- 默认地址是 `192.168.100.6:10808`（fnos 常驻 SOCKS5），配置存在 `chrome.storage.sync`
+- **点图标**：开启/关闭代理，开启时图标上显示绿色 `ON` 徽标
+- **换代理**：改 `background.js` 顶部 `PROXY` 常量，在扩展页点「重新加载」
+- 当前地址：`socks5://192.168.100.6:10808`（fnos 常驻 SOCKS5）
+- 开关状态存 `chrome.storage.local`，浏览器重启自动恢复
 
 ## 原理
 
-- MV3 service worker（`background.js`）用 `chrome.proxy.settings` 写入/清除 `fixed_servers` 模式的 `socks5` 单代理
-- 状态存 `chrome.storage.sync`，浏览器重启自动恢复
-- `storage.onChanged` 监听配置变更：代理开着时改地址立即生效
-
-## 文件
+MV3 service worker 用 `chrome.proxy.settings` 写入/清除 `fixed_servers` 模式的 `socks5` 单代理；不碰 PAC、不做分流。
 
 | 文件 | 作用 |
 |---|---|
 | `manifest.json` | MV3 清单，申请 `proxy` / `storage` 权限 |
-| `background.js` | 点击切换、代理下发、徽标状态、重启恢复 |
-| `options.html` / `options.js` | 代理地址配置页 |
+| `background.js` | 写死的代理常量 + 点击切换、徽标状态、重启恢复 |

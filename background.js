@@ -19,13 +19,13 @@ async function apply() {
   await paint(enabled);
 }
 
-// service worker 无 DOM，用 OffscreenCanvas 画圆：关=灰环，开=绿实心圆
+// service worker 无 DOM，用 OffscreenCanvas 画圆：关=灰环，开=蓝实心圆（与翻译插件同色）
 function makeIcon(size, enabled) {
   const c = new OffscreenCanvas(size, size);
   const ctx = c.getContext('2d');
   ctx.lineWidth = size / 8;
   ctx.strokeStyle = '#9aa0a6';
-  ctx.fillStyle = '#1a7f37';
+  ctx.fillStyle = '#1b8aee';
   ctx.beginPath();
   ctx.arc(size / 2, size / 2, size * 0.32, 0, Math.PI * 2);
   if (enabled) {

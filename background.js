@@ -19,9 +19,26 @@ async function apply() {
   await paint(enabled);
 }
 
+// service worker 无 DOM，用 OffscreenCanvas 画圆：关=灰环，开=绿实心圆
+function makeIcon(size, enabled) {
+  const c = new OffscreenCanvas(size, size);
+  const ctx = c.getContext('2d');
+  ctx.lineWidth = size / 8;
+  ctx.strokeStyle = '#9aa0a6';
+  ctx.fillStyle = '#1a7f37';
+  ctx.beginPath();
+  ctx.arc(size / 2, size / 2, size * 0.32, 0, Math.PI * 2);
+  if (enabled) {
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    ctx.stroke();
+  }
+  return ctx.getImageData(0, 0, size, size);
+}
+
 async function paint(enabled) {
-  await chrome.action.setBadgeText({ text: enabled ? 'ON' : '' });
-  if (enabled) await chrome.action.setBadgeBackgroundColor({ color: '#1a7f37' });
+  await chrome.action.setIcon({ imageData: { 16: makeIcon(16, enabled), 32: makeIcon(32, enabled) } });
   await chrome.action.setTitle({
     title: enabled ? 'Proxy Toggle：代理中（点击关闭）' : 'Proxy Toggle：直连（点击开启）'
   });

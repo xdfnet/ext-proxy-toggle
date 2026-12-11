@@ -24,4 +24,4 @@ MV3 service worker 用 `chrome.proxy.settings` 写入/清除 `fixed_servers` 模
 | 文件 | 作用 |
 |---|---|
 | `manifest.json` | MV3 清单，申请 `proxy` / `storage` 权限 |
-| `background.js` | 写死的代理常量 + 点击切换、徽标状态、重启恢复 |
+| `background.js` | 写死的代理常量 + 点击切换、图标状态、重启恢复 |

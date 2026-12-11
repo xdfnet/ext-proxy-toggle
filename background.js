@@ -44,10 +44,17 @@ async function paint(enabled) {
   });
 }
 
-// 点图标：翻转开关
+// 点图标：翻转开关（互斥，防快速连点丢失一次切换）
+let busy = false;
 chrome.action.onClicked.addListener(async () => {
-  await chrome.storage.local.set({ enabled: !(await isEnabled()) });
-  await apply();
+  if (busy) return;
+  busy = true;
+  try {
+    await chrome.storage.local.set({ enabled: !(await isEnabled()) });
+    await apply();
+  } finally {
+    busy = false;
+  }
 });
 
 chrome.runtime.onStartup.addListener(apply);
